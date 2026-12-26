@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a0e">
+  <meta name="description" content="Chez Haruo is a local-first Windows PC game launcher built with Rust and GPUI. Unify Steam, Epic, Riot, and local folders without Electron bloat.">
+  <meta property="og:title" content="Chez Haruo — Every game. One home.">
+  <meta property="og:description" content="A local-first Windows game launcher built with Rust + GPUI. No mandatory account, no analytics, no overlay.">
+  <meta property="og:type" content="website">
+  <title>Chez Haruo — Every game. One home.</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://raw.githubusercontent.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#home">Skip to content</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Chez Haruo home">
+        <span class="brand-mark" aria-hidden="true">ち</span>
+        <span>CHEZ HARUO</span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#playground">Playground</a>
+        <a href="#experience">Screenshots</a>
+        <a href="#privacy">Architecture</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Open quick navigation">
+          <span>Quick jump</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <a class="button button-outline nav-cta" href="https://github.com/Haruo4204/chez-haruo" target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero container">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="eyebrow reveal">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>WINDOWS 10 / 11 · RUST + GPUI · LOCAL-FIRST</span>
+      </div>
+      <h1 class="reveal delay-1">Every game.<br><span class="accent gradient-text">One home.</span></h1>
+      <p class="hero-copy reveal delay-2">A native Windows PC game launcher built with Rust and GPUI. Unify Steam, Epic, Riot, and local folders without Electron bloat, telemetry, or overlays.</p>
+      <div class="hero-actions reveal delay-3">
+        <a class="button button-primary" id="hero-download" href="https://github.com/Haruo4204/chez-haruo/releases/latest" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">↓</span>
+          <span id="hero-download-label">Download for Windows</span>
+        </a>
+        <a class="button button-outline" href="#playground">
+          <span>Try interactive demo</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a class="button button-ghost" href="https://github.com/Haruo4204/chez-haruo" target="_blank" rel="noopener noreferrer">
+          Explore source <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="hero-meta reveal delay-3">
+        <b>NO ELECTRON</b><span>·</span><b>NO INJECTION</b><span>·</span><b>NO MANDATORY ACCOUNT</b>
+      </p>
+
+      <div class="hero-stage reveal delay-4">
+        <div class="hero-orbit orbit-a" aria-hidden="true"></div>
+        <div class="hero-orbit orbit-b" aria-hidden="true"></div>
+        <div class="floating-chip chip-left" aria-hidden="true">
+          <span class="chip-icon">✦</span>
+          <span><b>Zero Telemetry</b><small>No analytics · No overlay</small></span>
+        </div>
+        <div class="floating-chip chip-right">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span><b id="release-chip-version">Release feed</b><small id="release-chip-state">Checking GitHub…</small></span>
+        </div>
+        <div class="app-preview" id="hero-preview">
+          <div class="window-bar">
+            <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>chez haruo — unified library</span>
+            <button class="window-pill zoom-button" type="button" data-zoom-src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/library.png" data-zoom-caption="Chez Haruo — Unified Library view (Windows desktop app)" aria-label="Inspect library screenshot full size">
+              INSPECT ⤢
+            </button>
+          </div>
+          <img
+            src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/library.png"
+            alt="Screenshot of the Chez Haruo desktop game library interface showing unified games in a dark UI"
+            fetchpriority="high"
+          >
+        </div>
+      </div>
+
+      <div class="stats-strip reveal" aria-label="Live GitHub project statistics">
+        <div><strong id="stat-stars">—</strong><span>GITHUB STARS</span></div>
+        <i aria-hidden="true"></i>
+        <div><strong id="stat-forks">—</strong><span>FORKS</span></div>
+        <i aria-hidden="true"></i>
+        <div><strong id="stat-issues">—</strong><span>OPEN ISSUES</span></div>
+        <i aria-hidden="true"></i>
+        <div><strong class="stat-word">RUST + GPUI</strong><span>NATIVE WINDOWS UI</span></div>
+      </div>
+    </section>
+
+    <section class="section container" id="features">
+      <div class="section-heading reveal">
+        <p class="kicker">EVERYTHING IN ONE PLACE</p>
+        <h2>Your collection, <span class="accent">your rules.</span></h2>
+        <p>Focused tools to organize, discover, and manage your PC games — all inside a fast native desktop interface.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">▦</div>
+          <h3>Unified library</h3>
+          <p>Bring Steam, Epic, Riot, and games from arbitrary local folders together in one clean collection.</p>
+          <span class="card-index" aria-hidden="true">01</span>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">✦</div>
+          <h3>For you</h3>
+          <p>Surface games grouped by when you last played them, when they were added, and total hours logged.</p>
+          <span class="card-index" aria-hidden="true">02</span>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">♜</div>
+          <h3>Achievements</h3>
+          <p>Track unlocks, points, and completion levels across your library, including supported non-Steam games.</p>
+          <span class="card-index" aria-hidden="true">03</span>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">⌕</div>
+          <h3>Discover</h3>
+          <p>Explore Steam's catalogue by genre, active player count, rating, and release date.</p>
+          <span class="card-index" aria-hidden="true">04</span>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">▤</div>
+          <h3>Storage manager</h3>
+          <p>See what is taking up space across your Windows drives and move or remove installs cleanly.</p>
+          <span class="card-index" aria-hidden="true">05</span>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">⇩</div>
+          <h3>Downloads</h3>
+          <p>Manage HTTP and torrent downloads using JSON sources you choose to add. None are bundled.</p>
+          <span class="card-index" aria-hidden="true">06</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container playground-section" id="playground">
+      <div class="section-heading reveal">
+        <p class="kicker">INTERACTIVE WEBSITE DEMO</p>
+        <h2>Your library, <span class="accent">in motion.</span></h2>
+        <p>Filter by launcher, search titles, inspect game details, or toggle favorites. This is sample demo data — real launching happens in the Chez Haruo Windows app.</p>
+      </div>
+
+      <div class="playground-shell reveal">
+        <div class="playground-top">
+          <div>
+            <div class="playground-label">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>LIBRARY PREVIEW</span>
+              <span class="demo-tag">WEBSITE DEMO · SAMPLE DATA</span>
+            </div>
+            <h3>Good evening, Player.</h3>
+            <p>Click any card to inspect details, or test search, filters, and favorites.</p>
+          </div>
+          <div class="library-total">
+            <strong id="library-count">06</strong>
+            <span>VISIBLE GAMES</span>
+          </div>
+        </div>
+
+        <div class="library-toolbar">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="game-search" type="search" placeholder="Search sample games or genres… (press /)" autocomplete="off">
+            <button class="kbd-button" type="button" id="playground-cmd-btn" title="Open quick navigation (Ctrl/Cmd + K)">⌘K</button>
+          </label>
+          <div class="toolbar-controls">
+            <div class="sort-wrap">
+              <label for="game-sort">SORT</label>
+              <select id="game-sort">
+                <option value="recent">Recently played</option>
+                <option value="az">Name A–Z</option>
+                <option value="hours">Most played</option>
+              </select>
+            </div>
+            <div class="view-toggle" role="group" aria-label="Library layout">
+              <button class="view-btn active" type="button" data-view="grid" aria-pressed="true">Grid</button>
+              <button class="view-btn" type="button" data-view="list" aria-pressed="false">Compact</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-row" role="group" aria-label="Filter sample games by status">
+            <button class="filter-button active" type="button" data-filter="all">All games <span id="all-count">6</span></button>
+            <button class="filter-button" type="button" data-filter="playing">Playing now <span>1</span></button>
+            <button class="filter-button" type="button" data-filter="favorites">Favorites <span id="favorite-count">2</span></button>
+          </div>
+          <div class="source-row" role="group" aria-label="Filter sample games by launcher source">
+            <button class="source-pill active" type="button" data-source="all">All sources</button>
+            <button class="source-pill" type="button" data-source="steam">Steam</button>
+            <button class="source-pill" type="button" data-source="epic">Epic</button>
+            <button class="source-pill" type="button" data-source="riot">Riot</button>
+            <button class="source-pill" type="button" data-source="local">Local</button>
+          </div>
+        </div>
+
+        <div class="game-grid" id="game-grid" aria-live="polite">
+          <article class="game-card" data-game-id="hades" data-source="steam" data-drive="D:\Games\SteamLibrary" data-size="11.4 GB" data-achievements="38 / 49" data-last="Playing now" tabindex="0">
+            <div class="game-cover cover-hades">
+              <span>HELL IS<br>AWAITING</span>
+              <small>HADES</small>
+              <span class="playing-badge">ACTIVE</span>
+              <button class="favorite-button" type="button" aria-label="Add Hades to favorites" aria-pressed="false">♡</button>
+            </div>
+            <div class="game-info">
+              <div><h4>Hades</h4><p>Action · Roguelike</p></div>
+              <span class="playtime">42.8h</span>
+            </div>
+            <div class="game-card-bottom">
+              <span class="source steam">STEAM</span>
+              <button class="game-action" type="button" data-action="launch" data-name="Hades">Simulate launch <span>↗</span></button>
+            </div>
+          </article>
+
+          <article class="game-card" data-game-id="celeste" data-source="steam" data-drive="C:\Games\Steam" data-size="1.2 GB" data-achievements="26 / 32" data-last="Yesterday" tabindex="0">
+            <div class="game-cover cover-celeste">
+              <span>CLIMB<br>YOUR WAY</span>
+              <small>CELESTE</small>
+              <button class="favorite-button" type="button" aria-label="Remove Celeste from favorites" aria-pressed="true">♥</button>
+            </div>
+            <div class="game-info">
+              <div><h4>Celeste</h4><p>Platformer · Indie</p></div>
+              <span class="playtime">18.2h</span>
+            </div>
+            <div class="game-card-bottom">
+              <span class="source steam">STEAM</span>
+              <button class="game-action" type="button" data-action="launch" data-name="Celeste">Simulate launch <span>↗</span></button>
+            </div>
+          </article>
+
+          <article class="game-card" data-game-id="stardew" data-source="steam" data-drive="D:\Games\SteamLibrary" data-size="0.7 GB" data-achievements="34 / 40" data-last="3 days ago" tabindex="0">
+            <div class="game-cover cover-stardew">
+              <span>FIND YOUR<br>OWN PACE</span>
+              <small>STARDEW VALLEY</small>
+              <button class="favorite-button" type="button" aria-label="Remove Stardew Valley from favorites" aria-pressed="true">♥</button>
+            </div>
+            <div class="game-info">
+              <div><h4>Stardew Valley</h4><p>Simulation · RPG</p></div>
+              <span class="playtime">96.4h</span>
+            </div>
+            <div class="game-card-bottom">
+              <span class="source steam">STEAM</span>
+              <button class="game-action" type="button" data-action="launch" data-name="Stardew Valley">Simulate launch <span>↗</span></button>
+            </div>
+          </article>
+
+          <article class="game-card" data-game-id="alanwake" data-source="epic" data-drive="E:\EpicGames" data-size="86.2 GB" data-achievements="19 / 66" data-last="Last week" tabindex="0">
+            <div class="game-cover cover-alan">
+              <span>INTO THE<br>DARK PLACE</span>
+              <small>ALAN WAKE 2</small>
+              <button class="favorite-button" type="button" aria-label="Add Alan Wake 2 to favorites" aria-pressed="false">♡</button>
+            </div>
+            <div class="game-info">
+              <div><h4>Alan Wake 2</h4><p>Survival Horror · Story</p></div>
+              <span class="playtime">21.5h</span>
+            </div>
+            <div class="game-card-bottom">
+              <span class="source epic">EPIC</span>
+              <button class="game-action" type="button" data-action="launch" data-name="Alan Wake 2">Simulate launch <span>↗</span></button>
+            </div>
+          </article>
+
+          <article class="game-card" data-game-id="valorant" data-source="riot" data-drive="C:\Riot Games" data-size="44.8 GB" data-achievements="N/A" data-last="5 days ago" tabindex="0">
+            <div class="game-cover cover-valorant">
+              <span>DEFY THE<br>LIMITS</span>
+              <small>VALORANT</small>
+              <button class="favorite-button" type="button" aria-label="Add VALORANT to favorites" aria-pressed="false">♡</button>
+            </div>
+            <div class="game-info">
+              <div><h4>VALORANT</h4><p>Tactical Shooter · 5v5</p></div>
+              <span class="playtime">67.1h</span>
+            </div>
+            <div class="game-card-bottom">
+              <span class="source riot">RIOT</span>
+              <button class="game-action" type="button" data-action="launch" data-name="VALORANT">Simulate launch <span>↗</span></button>
+            </div>
+          </article>
+
+          <article class="game-card" data-game-id="hollow" data-source="local" data-drive="D:\LocalGames\HollowKnight" data-size="7.5 GB" data-achievements="44 / 63" data-last="2 weeks ago" tabindex="0">
+            <div class="game-cover cover-hollow">
+              <span>DESCEND INTO<br>HALLOWNEST</span>
+              <small>HOLLOW KNIGHT</small>
+              <button class="favorite-button" type="button" aria-label="Add Hollow Knight to favorites" aria-pressed="false">♡</button>
+            </div>
+            <div class="game-info">
+              <div><h4>Hollow Knight</h4><p>Metroidvania · Indie</p></div>
+              <span class="playtime">31.6h</span>
+            </div>
+            <div class="game-card-bottom">
+              <span class="source local">LOCAL FOLDER</span>
+              <button class="game-action" type="button" data-action="launch" data-name="Hollow Knight">Simulate launch <span>↗</span></button>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          No sample games match those filters. Try clearing your search or resetting the demo.
+        </div>
+
+        <div class="game-inspector" id="game-inspector" hidden>
+          <div class="inspector-main">
+            <div>
+              <span class="inspector-kicker" id="inspector-source">STEAM</span>
+              <h4 id="inspector-title">Game Title</h4>
+              <p id="inspector-genre">Genre</p>
+            </div>
+            <div class="inspector-stats">
+              <div><span>INSTALL PATH</span><strong id="inspector-drive">—</strong></div>
+              <div><span>DISK SIZE</span><strong id="inspector-size">—</strong></div>
+              <div><span>ACHIEVEMENTS</span><strong id="inspector-ach">—</strong></div>
+              <div><span>LAST SESSION</span><strong id="inspector-last">—</strong></div>
+            </div>
+          </div>
+          <div class="inspector-actions">
+            <button class="button button-primary" id="inspector-launch" type="button">Simulate launch ↗</button>
+            <button class="button button-outline" id="inspector-close" type="button">Close</button>
+          </div>
+        </div>
+
+        <div class="playground-footer">
+          <span id="demo-status-line"><span class="live-dot" aria-hidden="true"></span> SIMULATED WEBSITE DEMO · LAUNCHES REQUIRE DESKTOP APP</span>
+          <button id="reset-library" class="reset-button" type="button">Reset demo ↺</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container release-section" id="release">
+      <div class="release-panel reveal">
+        <div class="release-copy">
+          <p class="kicker">STRAIGHT FROM GITHUB</p>
+          <h2>Stay on the <span class="accent">latest build.</span></h2>
+          <p id="release-description">Checking GitHub for the latest published Chez Haruo release.</p>
+          <div class="release-meta">
+            <span id="release-version">Checking latest release…</span>
+            <span id="release-date"></span>
+          </div>
+          <div class="release-assets" id="release-assets" hidden></div>
+          <div class="release-actions">
+            <a class="button button-primary" id="release-download" href="https://github.com/Haruo4204/chez-haruo/releases/latest" target="_blank" rel="noopener noreferrer">
+              View latest release <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="release-visual">
+          <div class="release-orbit" aria-hidden="true"></div>
+          <div class="release-box">
+            <span class="release-box-mark" aria-hidden="true">ち</span>
+            <span class="mono">CHEZ HARUO</span>
+            <strong id="release-box-version">LATEST</strong>
+            <small>WINDOWS 10 / 11</small>
+          </div>
+          <div class="release-status">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="api-status-text">Connecting to API</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="experience">
+      <div class="section-heading reveal">
+        <p class="kicker">TAKE A CLOSER LOOK</p>
+        <h2>Made for your <span class="accent">next session.</span></h2>
+        <p>Click any screenshot to inspect the native GPUI interface at full size.</p>
+      </div>
+      <div class="showcase-row reveal">
+        <div class="screenshot-frame">
+          <button class="screenshot-zoom" type="button" data-zoom-src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/discover.png" data-zoom-caption="Chez Haruo — Discover Steam catalogue view" aria-label="Zoom Discover screenshot">
+            <img src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/discover.png" alt="Chez Haruo Discover page showing Steam catalogue filtering by genre and player count" loading="lazy">
+            <span class="zoom-badge" aria-hidden="true">Inspect ⤢</span>
+          </button>
+        </div>
+        <div class="showcase-copy">
+          <p class="kicker">01 — DISCOVER</p>
+          <h3>Something new is waiting.</h3>
+          <p>Browse Steam's catalogue directly from the launcher and filter by genre, active player count, ratings, and release date.</p>
+        </div>
+      </div>
+      <div class="showcase-row showcase-row-reverse reveal">
+        <div class="screenshot-frame">
+          <button class="screenshot-zoom" type="button" data-zoom-src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/game.png" data-zoom-caption="Chez Haruo — Individual Game Details view" aria-label="Zoom Game Details screenshot">
+            <img src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/game.png" alt="Chez Haruo game details page showing playtime, achievements, and launch controls" loading="lazy">
+            <span class="zoom-badge" aria-hidden="true">Inspect ⤢</span>
+          </button>
+        </div>
+        <div class="showcase-copy">
+          <p class="kicker">02 — GAME DETAILS</p>
+          <h3>Know your games inside out.</h3>
+          <p>Inspect individual game pages with playtime, achievements, and storage footprint in one native interface.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="privacy">
+      <div class="privacy-panel reveal">
+        <div>
+          <p class="kicker">YOUR PC. YOUR DATA.</p>
+          <h2>Gaming without<br>the baggage.</h2>
+          <p>Chez Haruo is built to run locally on Windows 10 and 11. It does not inject into games, hook processes, or render an in-game overlay.</p>
+          <a class="text-link" href="https://github.com/Haruo4204/chez-haruo#how-it-works" target="_blank" rel="noopener noreferrer">
+            Read how it works <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <ul class="privacy-list">
+          <li>Local-first game library</li>
+          <li>No mandatory account</li>
+          <li>No analytics or telemetry</li>
+          <li>No game injection, hooks, or overlay</li>
+          <li>Built with Rust + GPUI (not Electron)</li>
+          <li>Optional friends feature</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section container feedback-section" id="feedback">
+      <div class="feedback-layout reveal">
+        <div>
+          <p class="kicker">HELP SHAPE THE PROJECT</p>
+          <h2>Got an idea?<br><span class="accent">Send it over.</span></h2>
+          <p>Found a bug or have a feature suggestion? Send a note to the project. Do not include passwords, account details, or other sensitive information.</p>
+          <div class="feedback-note">
+            <span aria-hidden="true">↳</span> Feedback is validated and stored privately by this website's backend and is never publicly displayed.
+          </div>
+        </div>
+        <form id="feedback-form" class="feedback-form" novalidate>
+          <label for="feedback-type">WHAT'S THIS ABOUT?</label>
+          <select id="feedback-type" name="type">
+            <option value="suggestion">Feature suggestion</option>
+            <option value="bug">Bug report</option>
+            <option value="other">Something else</option>
+          </select>
+          <label for="feedback-message">YOUR MESSAGE (MIN 15 CHARACTERS)</label>
+          <textarea id="feedback-message" name="message" minlength="15" maxlength="2000" required placeholder="Describe what you noticed or what would make Chez Haruo better…"></textarea>
+          <div class="form-bottom">
+            <span id="feedback-counter" class="counter-muted">0 / 2000</span>
+            <button class="button button-primary" type="submit" id="feedback-submit">
+              Send feedback <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <p class="form-status" id="feedback-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="kicker">READY WHEN YOU ARE</p>
+        <h2>Your games deserve<br><span class="accent gradient-text">a better home.</span></h2>
+        <p>Get Chez Haruo for Windows and bring Steam, Epic, Riot, and local folders together.</p>
+        <a class="button button-primary" id="footer-download" href="https://github.com/Haruo4204/chez-haruo/releases/latest" target="_blank" rel="noopener noreferrer">
+          ↓ &nbsp; Get Chez Haruo
+        </a>
+        <p class="hero-meta"><b>WINDOWS 10 / 11</b><span>·</span><b>SETUP EXE</b><span>·</span><b>PORTABLE ZIP</b></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Chez Haruo. Open-source Windows game launcher.</span>
+      <div>
+        <a href="https://github.com/Haruo4204/chez-haruo" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Haruo4204/chez-haruo/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/Haruo4204/chez-haruo/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+      <button class="back-top" id="back-top" type="button" aria-label="Back to top">↑</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="command-dialog" id="command-dialog" aria-label="Quick navigation">
+    <form method="dialog"><button class="dialog-close" type="submit" aria-label="Close">×</button></form>
+    <p class="kicker">QUICK NAVIGATION</p>
+    <input id="command-input" type="search" placeholder="Type to filter or press shortcut key…" autocomplete="off">
+    <div class="command-list" id="command-list">
+      <button type="button" data-key="f" data-go="#features"><span>✦</span> Features <kbd>F</kbd></button>
+      <button type="button" data-key="l" data-go="#playground"><span>▦</span> Try library demo <kbd>L</kbd></button>
+      <button type="button" data-key="r" data-go="#release"><span>↓</span> Latest release <kbd>R</kbd></button>
+      <button type="button" data-key="a" data-go="#privacy"><span>✓</span> Architecture &amp; privacy <kbd>A</kbd></button>
+      <button type="button" data-key="s" data-go="#feedback"><span>↗</span> Send feedback <kbd>S</kbd></button>
+      <button type="button" data-key="g" data-go="https://github.com/Haruo4204/chez-haruo"><span>⌘</span> View on GitHub <kbd>G</kbd></button>
+    </div>
+    <p class="dialog-hint">Use <kbd>↑</kbd> <kbd>↓</kbd> + <kbd>Enter</kbd>, press letter keys, or <kbd>ESC</kbd> to close</p>
+  </dialog>
+
+  <dialog class="lightbox-dialog" id="lightbox-dialog" aria-label="Screenshot preview">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption">Screenshot</span>
+      <button class="dialog-close" id="lightbox-close" type="button" aria-label="Close screenshot">×</button>
+    </div>
+    <img id="lightbox-img" alt="">
+  </dialog>
+</body>
+</html>

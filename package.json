@@ -1,0 +1,16 @@
+{
+  "name": "chez-haruo-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Animated Chez Haruo website with a Node.js API for GitHub metadata and private feedback.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check script.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

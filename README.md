@@ -5,8 +5,8 @@ A full-stack, zero-dependency website for [Chez Haruo](https://github.com/Haruo4
 ## What is included
 
 ### Frontend
-- **Hero & Visual Identity**: Staged entrance animations, subtle 3D pointer tilt on the desktop preview, floating status chips, and custom SVG `ち` favicon (`favicon.svg`).
-- **Interactive Library Playground**: Sample library demo (Steam, Epic, Riot, Local folders) with live search (`/` shortcut), source filter pills, status filters, Grid/Compact view toggle, sort order, favorite toggles, an inline Game Inspector drawer, and clearly labeled simulated launch feedback.
+- **Hero & Visual Identity**: Staged entrance animations, subtle 3D pointer tilt on the desktop preview, floating status chips, and the app's pixel arcade-cabinet logo (`favicon.svg`, `wordmark.svg`).
+- **Interactive Library Playground**: Sample library demo (Steam, Epic, Riot, Local folders) with live search (`/` shortcut), source filter pills, status filters, Grid/Compact view toggle, sort order, favorite toggles, a Game Inspector panel, and pretend play sessions (Play / Stop with a timer), clearly labeled as a demo. The covers are the games' official ones, loaded from the Steam and Microsoft Store image servers; they belong to their owners and are not copied into this repository.
 - **Screenshot Lightbox**: Click-to-zoom full-size inspection for `library.png`, `discover.png`, and `game.png`.
 - **Live Release & Project Feed**: Displays GitHub stars, forks, open issues, and the latest published release with direct asset download pills (`.exe` / `.zip` with file sizes) backed by `/api/project` and `/api/releases/latest`.
 - **Keyboard Command Palette**: `Ctrl/Cmd + K` (or header Quick Jump button) with arrow-key navigation, live filtering, and single-key shortcuts (`F`, `L`, `R`, `A`, `S`, `G`).
@@ -20,13 +20,15 @@ A full-stack, zero-dependency website for [Chez Haruo](https://github.com/Haruo4
 - `POST /api/feedback` — validated feedback persisted atomically to a private JSON file (`0600` file mode, `0700` directory mode).
   - Body limit: 6 KB; message length: 15–2,000 characters; category allowlist (`suggestion`, `bug`, `other`); null-byte rejection; rate limit of 5 valid submissions per client per hour.
 - Security headers: strict `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, `Referrer-Policy`, and `Permissions-Policy`.
-- Safe static file allowlist (`/index.html`, `/styles.css`, `/script.js`, `/favicon.svg`), URL length limits, path traversal protection, request/header timeouts, and graceful shutdown (`SIGINT` / `SIGTERM`) that flushes pending feedback writes.
+- Safe static file allowlist (`/index.html`, `/styles.css`, `/script.js`, `/favicon.svg`, `/wordmark.svg`), URL length limits, path traversal protection, request/header timeouts, and graceful shutdown (`SIGINT` / `SIGTERM`) that flushes pending feedback writes.
 
 > **Privacy note:** Feedback records do not collect names or email addresses and are never exposed through any public endpoint. The rate limiter holds client socket addresses only in memory (never persisted or logged). When deployed behind a trusted reverse proxy, set `TRUST_PROXY=true` so the first `X-Forwarded-For` address is used; do not enable this unless direct public access to the Node process is blocked.
 
 ## Run locally
 
 Requirements: **Node.js 20 or newer**. No `npm install` is needed.
+
+On Windows, double-click `Start Website.cmd`. It picks a free port and opens the site in your browser. Or run it yourself:
 
 ```bash
 npm start

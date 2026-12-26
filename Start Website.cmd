@@ -1,0 +1,6 @@
+@echo off
+title Chez Haruo website
+cd /d "%~dp0"
+where node >nul 2>nul || (echo Node.js is missing. Get it from https://nodejs.org & pause & exit /b 1)
+node start-local.js
+pause

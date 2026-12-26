@@ -6,7 +6,7 @@ ENV NODE_ENV=production \
     FEEDBACK_FILE=/var/data/feedback.json
 
 WORKDIR /app
-COPY --chown=node:node index.html styles.css script.js favicon.svg server.js package.json ./
+COPY --chown=node:node index.html styles.css script.js favicon.svg wordmark.svg server.js package.json ./
 RUN mkdir -p /var/data && chown -R node:node /var/data
 
 USER node

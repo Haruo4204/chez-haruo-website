@@ -37,7 +37,13 @@ const MIME = {
   ".txt": "text/plain; charset=utf-8",
 };
 
-const PUBLIC_FILES = new Set(["/index.html", "/styles.css", "/script.js", "/favicon.svg"]);
+const PUBLIC_FILES = new Set([
+  "/index.html",
+  "/styles.css",
+  "/script.js",
+  "/favicon.svg",
+  "/wordmark.svg",
+]);
 
 function log(level, message, meta = {}) {
   // Deliberately never log feedback message bodies or client IP addresses.
@@ -70,7 +76,7 @@ function securityHeaders(res) {
       "script-src 'self'",
       "style-src 'self' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
-      "img-src 'self' data: https://raw.githubusercontent.com",
+      "img-src 'self' data: https://raw.githubusercontent.com https://shared.steamstatic.com https://store-images.s-microsoft.com",
       "connect-src 'self'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -410,6 +416,11 @@ async function start() {
   server.requestTimeout = 15_000;
   server.headersTimeout = 10_000;
   server.keepAliveTimeout = 5_000;
+  server.on("error", error => {
+    const reason = error.code === "EADDRINUSE" ? `Port ${PORT} is already in use. Set PORT to another number.` : error.message;
+    log("fatal", "Server startup failed", { reason });
+    process.exit(1);
+  });
   server.listen(PORT, HOST, () => {
     log("info", "Chez Haruo website server listening", { host: HOST, port: PORT, feedbackFile: FEEDBACK_FILE });
   });

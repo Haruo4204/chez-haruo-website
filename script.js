@@ -102,18 +102,103 @@
   const inspectorLaunch = $("#inspector-launch");
   const inspectorClose = $("#inspector-close");
 
+  const playingCount = $("#playing-count");
   const defaultOrder = ["hades", "celeste", "stardew", "alanwake", "valorant", "hollow"];
+  const defaultLast = new Map(cards.map(card => [card.dataset.gameId, card.dataset.last]));
+  const idleStatus = "DEMO · NO REAL GAMES ARE STARTED";
+  let recentOrder = [...defaultOrder];
 
-  const simulateLaunch = gameName => {
-    if (demoStatusLine) {
-      demoStatusLine.innerHTML = "";
-      const dot = document.createElement("span");
-      dot.className = "live-dot";
-      dot.setAttribute("aria-hidden", "true");
-      demoStatusLine.append(dot, ` SIMULATED LAUNCH: ${gameName.toUpperCase()} — REAL LAUNCHES RUN IN THE DESKTOP APP`);
-    }
-    toast(`Demo only: ${gameName} would launch in the Chez Haruo Windows app.`);
+  // One pretend session at a time: starting -> playing -> stopped.
+  let session = null;
+  const cardById = id => cards.find(card => card.dataset.gameId === id);
+  const titleOf = card => $("h4", card).textContent;
+
+  const paintSession = () => {
+    cards.forEach(card => {
+      const mine = session?.id === card.dataset.gameId;
+      const playing = mine && session.playing;
+      card.classList.toggle("is-playing", Boolean(playing));
+      $(".playing-badge", card).hidden = !playing;
+      const button = $(".game-action", card);
+      button.textContent = playing ? "■ Stop" : mine ? "Starting…" : "▶ Play";
+      button.setAttribute("aria-label", `${playing ? "Stop" : mine ? "Starting" : "Play"} ${titleOf(card)} (demo)`);
+      if (selectedCardId === card.dataset.gameId) {
+        inspectorLaunch.textContent = button.textContent;
+        inspectorLast.textContent = playing ? "Playing now" : card.dataset.last || "—";
+      }
+    });
+    playingCount.textContent = session?.playing ? "1" : "0";
   };
+
+  const paintClock = () => {
+    if (!session) {
+      demoStatusLine.textContent = idleStatus;
+      return;
+    }
+    const name = titleOf(cardById(session.id)).toUpperCase();
+    if (!session.playing) {
+      demoStatusLine.textContent = `DEMO · STARTING ${name}…`;
+      return;
+    }
+    const seconds = Math.floor((Date.now() - session.startedAt) / 1000);
+    const clock = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+    demoStatusLine.textContent = `DEMO · PLAYING ${name} · ${clock}`;
+  };
+
+  const endSession = () => {
+    if (!session) return null;
+    clearTimeout(session.startTimer);
+    clearInterval(session.clockTimer);
+    const card = cardById(session.id);
+    if (session.playing) {
+      card.dataset.last = "Just now";
+      recentOrder = [session.id, ...recentOrder.filter(id => id !== session.id)];
+    }
+    session = null;
+    return card;
+  };
+
+  const togglePlay = card => {
+    const id = card.dataset.gameId;
+    if (session?.id === id) {
+      if (!session.playing) return;
+      const focused = document.activeElement;
+      endSession();
+      paintSession();
+      paintClock();
+      updateLibrary();
+      if (focused?.isConnected) focused.focus({ preventScroll: true });
+      toast(`${titleOf(card)} stopped. The real app adds this time to your hours.`);
+      return;
+    }
+    endSession();
+    const next = { id, playing: false };
+    session = next;
+    next.startTimer = setTimeout(() => {
+      next.playing = true;
+      next.startedAt = Date.now();
+      next.clockTimer = setInterval(paintClock, 1000);
+      paintSession();
+      paintClock();
+      updateLibrary();
+      toast(`Demo: pretending to play ${titleOf(card)}.`);
+    }, 900);
+    paintSession();
+    paintClock();
+    updateLibrary();
+  };
+
+  const hour = new Date().getHours();
+  setGreeting(hour < 5 || hour >= 18 ? "Good evening" : hour < 12 ? "Good morning" : "Good afternoon");
+  function setGreeting(text) {
+    const el = $("#demo-greeting");
+    if (el) el.textContent = `${text}, Player.`;
+  }
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+    $$("#cmd-trigger kbd, #playground-cmd-btn").forEach(el => {
+      el.textContent = "⌘K";
+    });
+  }
 
   const openInspector = card => {
     if (!inspector || !card) return;
@@ -127,8 +212,8 @@
     inspectorSize.textContent = card.dataset.size || "—";
     inspectorAch.textContent = card.dataset.achievements || "—";
     inspectorLast.textContent = card.dataset.last || "—";
-    inspectorLaunch.dataset.name = title;
     inspector.hidden = false;
+    paintSession();
   };
 
   const closeInspector = () => {
@@ -148,7 +233,7 @@
       const title = $("h4", card).textContent.toLowerCase();
       const genre = $(".game-info p", card).textContent.toLowerCase();
       const isFavorite = favorites.has(id);
-      const isPlaying = id === "hades";
+      const isPlaying = session?.id === id && session.playing;
 
       const matchesFilter =
         activeFilter === "all" ||
@@ -165,7 +250,7 @@
     const sorted = [...cards].sort((a, b) => {
       if (sort.value === "az") return $("h4", a).textContent.localeCompare($("h4", b).textContent);
       if (sort.value === "hours") return parseFloat($(".playtime", b).textContent) - parseFloat($(".playtime", a).textContent);
-      return defaultOrder.indexOf(a.dataset.gameId) - defaultOrder.indexOf(b.dataset.gameId);
+      return recentOrder.indexOf(a.dataset.gameId) - recentOrder.indexOf(b.dataset.gameId);
     });
     const currentOrder = [...grid.children];
     const orderChanged = sorted.some((card, idx) => currentOrder[idx] !== card);
@@ -174,6 +259,10 @@
     count.textContent = String(visible).padStart(2, "0");
     favoriteCount.textContent = String(favorites.size);
     empty.hidden = visible !== 0;
+    empty.textContent =
+      activeFilter === "playing" && !session?.playing
+        ? "Nothing is running. Go to All games and press Play."
+        : "No sample games match those filters.";
 
     if (selectedCardId) {
       const activeCard = cards.find(c => c.dataset.gameId === selectedCardId);
@@ -231,7 +320,7 @@
 
     const launch = event.target.closest('[data-action="launch"]');
     if (launch) {
-      simulateLaunch(launch.dataset.name);
+      togglePlay(launch.closest(".game-card"));
       return;
     }
 
@@ -247,11 +336,20 @@
   });
 
   inspectorLaunch?.addEventListener("click", () => {
-    if (inspectorLaunch.dataset.name) simulateLaunch(inspectorLaunch.dataset.name);
+    const card = cardById(selectedCardId);
+    if (card) togglePlay(card);
   });
   inspectorClose?.addEventListener("click", closeInspector);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !inspector.hidden && !$("dialog[open]")) closeInspector();
+  });
 
   $("#reset-library").addEventListener("click", () => {
+    endSession();
+    recentOrder = [...defaultOrder];
+    cards.forEach(card => {
+      card.dataset.last = defaultLast.get(card.dataset.gameId);
+    });
     favorites = new Set(["celeste", "stardew"]);
     search.value = "";
     sort.value = "recent";
@@ -274,13 +372,8 @@
       button.textContent = on ? "♥" : "♡";
     });
     closeInspector();
-    if (demoStatusLine) {
-      demoStatusLine.innerHTML = "";
-      const dot = document.createElement("span");
-      dot.className = "live-dot";
-      dot.setAttribute("aria-hidden", "true");
-      demoStatusLine.append(dot, " SIMULATED WEBSITE DEMO · LAUNCHES REQUIRE DESKTOP APP");
-    }
+    paintSession();
+    paintClock();
     updateLibrary();
     toast("Demo library reset");
   });

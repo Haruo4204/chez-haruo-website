@@ -25,8 +25,8 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="#home" aria-label="Chez Haruo home">
-        <span class="brand-mark" aria-hidden="true">ち</span>
-        <span>CHEZ HARUO</span>
+        <img class="brand-mark" src="favicon.svg" width="32" height="32" alt="">
+        <img class="brand-word" src="wordmark.svg" width="144" height="16" alt="">
       </a>
       <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
         <a href="#features">Features</a>
@@ -37,7 +37,7 @@
       <div class="nav-actions">
         <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Open quick navigation">
           <span>Quick jump</span>
-          <kbd>⌘K</kbd>
+          <kbd>Ctrl K</kbd>
         </button>
         <a class="button button-outline nav-cta" href="https://github.com/Haruo4204/chez-haruo" target="_blank" rel="noopener noreferrer">
           GitHub <span aria-hidden="true">↗</span>
@@ -164,7 +164,7 @@
       <div class="section-heading reveal">
         <p class="kicker">INTERACTIVE WEBSITE DEMO</p>
         <h2>Your library, <span class="accent">in motion.</span></h2>
-        <p>Filter by launcher, search titles, inspect game details, or toggle favorites. This is sample demo data — real launching happens in the Chez Haruo Windows app.</p>
+        <p>Play, search, sort, and favorite a sample library right here. Nothing real is started — that happens in the Chez Haruo Windows app.</p>
       </div>
 
       <div class="playground-shell reveal">
@@ -175,8 +175,8 @@
               <span>LIBRARY PREVIEW</span>
               <span class="demo-tag">WEBSITE DEMO · SAMPLE DATA</span>
             </div>
-            <h3>Good evening, Player.</h3>
-            <p>Click any card to inspect details, or test search, filters, and favorites.</p>
+            <h3 id="demo-greeting">Welcome back, Player.</h3>
+            <p>Press Play to start a pretend session, or click a game to see its details.</p>
           </div>
           <div class="library-total">
             <strong id="library-count">06</strong>
@@ -188,7 +188,7 @@
           <label class="search-box">
             <span aria-hidden="true">⌕</span>
             <input id="game-search" type="search" placeholder="Search sample games or genres… (press /)" autocomplete="off">
-            <button class="kbd-button" type="button" id="playground-cmd-btn" title="Open quick navigation (Ctrl/Cmd + K)">⌘K</button>
+            <button class="kbd-button" type="button" id="playground-cmd-btn" title="Open quick navigation (Ctrl/Cmd + K)">Ctrl K</button>
           </label>
           <div class="toolbar-controls">
             <div class="sort-wrap">
@@ -209,7 +209,7 @@
         <div class="filter-bar">
           <div class="filter-row" role="group" aria-label="Filter sample games by status">
             <button class="filter-button active" type="button" data-filter="all">All games <span id="all-count">6</span></button>
-            <button class="filter-button" type="button" data-filter="playing">Playing now <span>1</span></button>
+            <button class="filter-button" type="button" data-filter="playing">Playing now <span id="playing-count">0</span></button>
             <button class="filter-button" type="button" data-filter="favorites">Favorites <span id="favorite-count">2</span></button>
           </div>
           <div class="source-row" role="group" aria-label="Filter sample games by launcher source">
@@ -221,12 +221,11 @@
           </div>
         </div>
 
-        <div class="game-grid" id="game-grid" aria-live="polite">
-          <article class="game-card" data-game-id="hades" data-source="steam" data-drive="D:\Games\SteamLibrary" data-size="11.4 GB" data-achievements="38 / 49" data-last="Playing now" tabindex="0">
-            <div class="game-cover cover-hades">
-              <span>HELL IS<br>AWAITING</span>
-              <small>HADES</small>
-              <span class="playing-badge">ACTIVE</span>
+        <div class="game-grid" id="game-grid">
+          <article class="game-card" data-game-id="hades" data-source="steam" data-drive="D:\Games\SteamLibrary" data-size="11.4 GB" data-achievements="38 / 49" data-last="Today" tabindex="0">
+            <div class="game-cover">
+              <img src="https://shared.steamstatic.com/store_item_assets/steam/apps/1145360/library_600x900.jpg" width="600" height="900" alt="Hades cover" loading="lazy">
+              <span class="playing-badge" hidden>PLAYING</span>
               <button class="favorite-button" type="button" aria-label="Add Hades to favorites" aria-pressed="false">♡</button>
             </div>
             <div class="game-info">
@@ -235,14 +234,14 @@
             </div>
             <div class="game-card-bottom">
               <span class="source steam">STEAM</span>
-              <button class="game-action" type="button" data-action="launch" data-name="Hades">Simulate launch <span>↗</span></button>
+              <button class="game-action" type="button" data-action="launch" data-name="Hades" aria-label="Play Hades (demo)">▶ Play</button>
             </div>
           </article>
 
           <article class="game-card" data-game-id="celeste" data-source="steam" data-drive="C:\Games\Steam" data-size="1.2 GB" data-achievements="26 / 32" data-last="Yesterday" tabindex="0">
-            <div class="game-cover cover-celeste">
-              <span>CLIMB<br>YOUR WAY</span>
-              <small>CELESTE</small>
+            <div class="game-cover">
+              <img src="https://shared.steamstatic.com/store_item_assets/steam/apps/504230/library_600x900.jpg" width="600" height="900" alt="Celeste cover" loading="lazy">
+              <span class="playing-badge" hidden>PLAYING</span>
               <button class="favorite-button" type="button" aria-label="Remove Celeste from favorites" aria-pressed="true">♥</button>
             </div>
             <div class="game-info">
@@ -251,14 +250,14 @@
             </div>
             <div class="game-card-bottom">
               <span class="source steam">STEAM</span>
-              <button class="game-action" type="button" data-action="launch" data-name="Celeste">Simulate launch <span>↗</span></button>
+              <button class="game-action" type="button" data-action="launch" data-name="Celeste" aria-label="Play Celeste (demo)">▶ Play</button>
             </div>
           </article>
 
           <article class="game-card" data-game-id="stardew" data-source="steam" data-drive="D:\Games\SteamLibrary" data-size="0.7 GB" data-achievements="34 / 40" data-last="3 days ago" tabindex="0">
-            <div class="game-cover cover-stardew">
-              <span>FIND YOUR<br>OWN PACE</span>
-              <small>STARDEW VALLEY</small>
+            <div class="game-cover">
+              <img src="https://shared.steamstatic.com/store_item_assets/steam/apps/413150/library_600x900.jpg" width="600" height="900" alt="Stardew Valley cover" loading="lazy">
+              <span class="playing-badge" hidden>PLAYING</span>
               <button class="favorite-button" type="button" aria-label="Remove Stardew Valley from favorites" aria-pressed="true">♥</button>
             </div>
             <div class="game-info">
@@ -267,14 +266,14 @@
             </div>
             <div class="game-card-bottom">
               <span class="source steam">STEAM</span>
-              <button class="game-action" type="button" data-action="launch" data-name="Stardew Valley">Simulate launch <span>↗</span></button>
+              <button class="game-action" type="button" data-action="launch" data-name="Stardew Valley" aria-label="Play Stardew Valley (demo)">▶ Play</button>
             </div>
           </article>
 
           <article class="game-card" data-game-id="alanwake" data-source="epic" data-drive="E:\EpicGames" data-size="86.2 GB" data-achievements="19 / 66" data-last="Last week" tabindex="0">
-            <div class="game-cover cover-alan">
-              <span>INTO THE<br>DARK PLACE</span>
-              <small>ALAN WAKE 2</small>
+            <div class="game-cover">
+              <img src="https://store-images.s-microsoft.com/image/apps.53207.14335040691238971.69596c0b-00e0-49eb-a6ce-2535ef602b5e.610aeb08-6b0a-45d5-86cc-107b90e66c80?w=600&amp;h=900&amp;q=85" width="600" height="900" alt="Alan Wake 2 cover" loading="lazy">
+              <span class="playing-badge" hidden>PLAYING</span>
               <button class="favorite-button" type="button" aria-label="Add Alan Wake 2 to favorites" aria-pressed="false">♡</button>
             </div>
             <div class="game-info">
@@ -283,14 +282,14 @@
             </div>
             <div class="game-card-bottom">
               <span class="source epic">EPIC</span>
-              <button class="game-action" type="button" data-action="launch" data-name="Alan Wake 2">Simulate launch <span>↗</span></button>
+              <button class="game-action" type="button" data-action="launch" data-name="Alan Wake 2" aria-label="Play Alan Wake 2 (demo)">▶ Play</button>
             </div>
           </article>
 
           <article class="game-card" data-game-id="valorant" data-source="riot" data-drive="C:\Riot Games" data-size="44.8 GB" data-achievements="N/A" data-last="5 days ago" tabindex="0">
-            <div class="game-cover cover-valorant">
-              <span>DEFY THE<br>LIMITS</span>
-              <small>VALORANT</small>
+            <div class="game-cover">
+              <img src="https://store-images.s-microsoft.com/image/apps.43432.13898029070941789.b9070612-bb75-4081-8f05-4acaf8e47425.19aed1bf-e497-497c-8140-1e0c100cba49?w=600&amp;h=900&amp;q=85" width="600" height="900" alt="VALORANT cover" loading="lazy">
+              <span class="playing-badge" hidden>PLAYING</span>
               <button class="favorite-button" type="button" aria-label="Add VALORANT to favorites" aria-pressed="false">♡</button>
             </div>
             <div class="game-info">
@@ -299,14 +298,14 @@
             </div>
             <div class="game-card-bottom">
               <span class="source riot">RIOT</span>
-              <button class="game-action" type="button" data-action="launch" data-name="VALORANT">Simulate launch <span>↗</span></button>
+              <button class="game-action" type="button" data-action="launch" data-name="VALORANT" aria-label="Play VALORANT (demo)">▶ Play</button>
             </div>
           </article>
 
           <article class="game-card" data-game-id="hollow" data-source="local" data-drive="D:\LocalGames\HollowKnight" data-size="7.5 GB" data-achievements="44 / 63" data-last="2 weeks ago" tabindex="0">
-            <div class="game-cover cover-hollow">
-              <span>DESCEND INTO<br>HALLOWNEST</span>
-              <small>HOLLOW KNIGHT</small>
+            <div class="game-cover">
+              <img src="https://shared.steamstatic.com/store_item_assets/steam/apps/367520/library_600x900.jpg" width="600" height="900" alt="Hollow Knight cover" loading="lazy">
+              <span class="playing-badge" hidden>PLAYING</span>
               <button class="favorite-button" type="button" aria-label="Add Hollow Knight to favorites" aria-pressed="false">♡</button>
             </div>
             <div class="game-info">
@@ -314,14 +313,14 @@
               <span class="playtime">31.6h</span>
             </div>
             <div class="game-card-bottom">
-              <span class="source local">LOCAL FOLDER</span>
-              <button class="game-action" type="button" data-action="launch" data-name="Hollow Knight">Simulate launch <span>↗</span></button>
+              <span class="source local">LOCAL</span>
+              <button class="game-action" type="button" data-action="launch" data-name="Hollow Knight" aria-label="Play Hollow Knight (demo)">▶ Play</button>
             </div>
           </article>
         </div>
 
         <div class="empty-state" id="empty-state" hidden>
-          No sample games match those filters. Try clearing your search or resetting the demo.
+          No sample games match those filters.
         </div>
 
         <div class="game-inspector" id="game-inspector" hidden>
@@ -339,13 +338,13 @@
             </div>
           </div>
           <div class="inspector-actions">
-            <button class="button button-primary" id="inspector-launch" type="button">Simulate launch ↗</button>
+            <button class="button button-primary" id="inspector-launch" type="button">▶ Play</button>
             <button class="button button-outline" id="inspector-close" type="button">Close</button>
           </div>
         </div>
 
         <div class="playground-footer">
-          <span id="demo-status-line"><span class="live-dot" aria-hidden="true"></span> SIMULATED WEBSITE DEMO · LAUNCHES REQUIRE DESKTOP APP</span>
+          <span><span class="live-dot" aria-hidden="true"></span><span id="demo-status-line">DEMO · NO REAL GAMES ARE STARTED</span></span>
           <button id="reset-library" class="reset-button" type="button">Reset demo ↺</button>
         </div>
       </div>
@@ -371,7 +370,7 @@
         <div class="release-visual">
           <div class="release-orbit" aria-hidden="true"></div>
           <div class="release-box">
-            <span class="release-box-mark" aria-hidden="true">ち</span>
+            <img class="release-box-mark" src="favicon.svg" width="64" height="64" alt="">
             <span class="mono">CHEZ HARUO</span>
             <strong id="release-box-version">LATEST</strong>
             <small>WINDOWS 10 / 11</small>
@@ -484,7 +483,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© <span id="year"></span> Chez Haruo. Open-source Windows game launcher.</span>
+      <span>© <span id="year"></span> Chez Haruo. Open-source Windows game launcher.<br>Game names and covers belong to their owners. Not affiliated with or endorsed by them.</span>
       <div>
         <a href="https://github.com/Haruo4204/chez-haruo" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/Haruo4204/chez-haruo/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>

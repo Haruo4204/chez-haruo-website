@@ -152,3 +152,18 @@ test("feedback validates content-type, JSON shape, submissions, persists records
   assert.equal(typeof records[0].receivedAt, "string");
   assert.equal("ip" in records[0], false);
 });
+
+test("every local file the homepage uses is served", async () => {
+  const html = await (await fetch(`${origin}/`)).text();
+  const files = new Set([...html.matchAll(/(?:src|href)="([\w/-]+\.(?:svg|css|js))"/g)].map(match => match[1]));
+  assert.ok(files.has("wordmark.svg") && files.has("favicon.svg"));
+  for (const file of files) assert.equal((await fetch(`${origin}/${file}`)).status, 200, file);
+});
+
+test("the content security policy allows every remote image on the homepage", async () => {
+  const page = await fetch(`${origin}/`);
+  const policy = page.headers.get("content-security-policy").match(/img-src ([^;]+)/)[1].split(" ");
+  const hosts = new Set([...(await page.text()).matchAll(/<img\s[^>]*?src="(https:\/\/[^/"]+)/g)].map(match => match[1]));
+  assert.ok(hosts.size >= 3);
+  for (const host of hosts) assert.ok(policy.includes(host), host);
+});

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0a0e">
-  <meta name="description" content="Chez Haruo is a local-first Windows PC game launcher built with Rust and GPUI. Unify Steam, Epic, Riot, and local folders without Electron bloat.">
+  <meta name="description" content="Chez Haruo is a local-first Windows PC game launcher built with Rust and GPUI. Unify Steam, Epic, GOG, Riot, and local folders without Electron bloat.">
   <meta property="og:title" content="Chez Haruo — Every game. One home.">
   <meta property="og:description" content="A local-first Windows game launcher built with Rust + GPUI. No mandatory account, no analytics, no overlay.">
   <meta property="og:type" content="website">
@@ -32,6 +32,7 @@
         <a href="#features">Features</a>
         <a href="#playground">Playground</a>
         <a href="#experience">Screenshots</a>
+        <a href="#premium">Premium</a>
         <a href="#privacy">Architecture</a>
       </nav>
       <div class="nav-actions">
@@ -58,7 +59,7 @@
         <span>WINDOWS 10 / 11 · RUST + GPUI · LOCAL-FIRST</span>
       </div>
       <h1 class="reveal delay-1">Every game.<br><span class="accent gradient-text">One home.</span></h1>
-      <p class="hero-copy reveal delay-2">A native Windows PC game launcher built with Rust and GPUI. Unify Steam, Epic, Riot, and local folders without Electron bloat, telemetry, or overlays.</p>
+      <p class="hero-copy reveal delay-2">A native Windows PC game launcher built with Rust and GPUI. Unify Steam, Epic, GOG, Riot, and local folders without Electron bloat, telemetry, or overlays.</p>
       <div class="hero-actions reveal delay-3">
         <a class="button button-primary" id="hero-download" href="https://github.com/Haruo4204/chez-haruo/releases/latest" target="_blank" rel="noopener noreferrer">
           <span aria-hidden="true">↓</span>
@@ -69,7 +70,7 @@
           <span aria-hidden="true">↓</span>
         </a>
         <a class="button button-ghost" href="https://github.com/Haruo4204/chez-haruo" target="_blank" rel="noopener noreferrer">
-          Explore source <span aria-hidden="true">↗</span>
+          See it on GitHub <span aria-hidden="true">↗</span>
         </a>
       </div>
       <p class="hero-meta reveal delay-3">
@@ -91,12 +92,12 @@
           <div class="window-bar">
             <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
             <span>chez haruo — unified library</span>
-            <button class="window-pill zoom-button" type="button" data-zoom-src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/library.png" data-zoom-caption="Chez Haruo — Unified Library view (Windows desktop app)" aria-label="Inspect library screenshot full size">
+            <button class="window-pill zoom-button" type="button" data-zoom-src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/page/library.png" data-zoom-caption="Chez Haruo — Unified Library view (Windows desktop app)" aria-label="Inspect library screenshot full size">
               INSPECT ⤢
             </button>
           </div>
           <img
-            src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/library.png"
+            src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/page/library.png"
             alt="Screenshot of the Chez Haruo desktop game library interface showing unified games in a dark UI"
             fetchpriority="high"
           >
@@ -105,8 +106,6 @@
 
       <div class="stats-strip reveal" aria-label="Live GitHub project statistics">
         <div><strong id="stat-stars">—</strong><span>GITHUB STARS</span></div>
-        <i aria-hidden="true"></i>
-        <div><strong id="stat-forks">—</strong><span>FORKS</span></div>
         <i aria-hidden="true"></i>
         <div><strong id="stat-issues">—</strong><span>OPEN ISSUES</span></div>
         <i aria-hidden="true"></i>
@@ -124,7 +123,7 @@
         <article class="feature-card reveal">
           <div class="feature-icon" aria-hidden="true">▦</div>
           <h3>Unified library</h3>
-          <p>Bring Steam, Epic, Riot, and games from arbitrary local folders together in one clean collection.</p>
+          <p>Bring Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net, Rockstar, Xbox, and games from your own folders together in one clean collection.</p>
           <span class="card-index" aria-hidden="true">01</span>
         </article>
         <article class="feature-card reveal">
@@ -152,9 +151,9 @@
           <span class="card-index" aria-hidden="true">05</span>
         </article>
         <article class="feature-card reveal">
-          <div class="feature-icon" aria-hidden="true">⇩</div>
-          <h3>Downloads</h3>
-          <p>Manage HTTP and torrent downloads using JSON sources you choose to add. None are bundled.</p>
+          <div class="feature-icon" aria-hidden="true">☺</div>
+          <h3>Your profile</h3>
+          <p>Your favorites, hours, and newest achievements on one page. Friends see it only if you want.</p>
           <span class="card-index" aria-hidden="true">06</span>
         </article>
       </div>
@@ -391,8 +390,8 @@
       </div>
       <div class="showcase-row reveal">
         <div class="screenshot-frame">
-          <button class="screenshot-zoom" type="button" data-zoom-src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/discover.png" data-zoom-caption="Chez Haruo — Discover Steam catalogue view" aria-label="Zoom Discover screenshot">
-            <img src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/discover.png" alt="Chez Haruo Discover page showing Steam catalogue filtering by genre and player count" loading="lazy">
+          <button class="screenshot-zoom" type="button" data-zoom-src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/page/discover.png" data-zoom-caption="Chez Haruo — Discover Steam catalogue view" aria-label="Zoom Discover screenshot">
+            <img src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/page/discover.png" alt="Chez Haruo Discover page showing Steam catalogue filtering by genre and player count" loading="lazy">
             <span class="zoom-badge" aria-hidden="true">Inspect ⤢</span>
           </button>
         </div>
@@ -404,8 +403,8 @@
       </div>
       <div class="showcase-row showcase-row-reverse reveal">
         <div class="screenshot-frame">
-          <button class="screenshot-zoom" type="button" data-zoom-src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/game.png" data-zoom-caption="Chez Haruo — Individual Game Details view" aria-label="Zoom Game Details screenshot">
-            <img src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/game.png" alt="Chez Haruo game details page showing playtime, achievements, and launch controls" loading="lazy">
+          <button class="screenshot-zoom" type="button" data-zoom-src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/page/game.png" data-zoom-caption="Chez Haruo — Individual Game Details view" aria-label="Zoom Game Details screenshot">
+            <img src="https://raw.githubusercontent.com/Haruo4204/chez-haruo/main/docs/page/game.png" alt="Chez Haruo game details page showing playtime, achievements, and launch controls" loading="lazy">
             <span class="zoom-badge" aria-hidden="true">Inspect ⤢</span>
           </button>
         </div>
@@ -417,14 +416,45 @@
       </div>
     </section>
 
+    <section class="section container" id="premium">
+      <div class="section-heading reveal">
+        <p class="kicker">PREMIUM</p>
+        <h2>A little extra <span class="accent">for your profile.</span></h2>
+        <p>Every plan has the same extras. Only the days are different, and nothing renews by itself. The library, hours, Discover, achievements, and friends are free.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">★</div>
+          <h3>1 day</h3>
+          <p>6 frames for your picture, 6 backgrounds for your profile, and the Premium badge.</p>
+          <p><b>Not on sale yet</b></p>
+          <span class="card-index" aria-hidden="true">01</span>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">★</div>
+          <h3>7 days</h3>
+          <p>6 frames for your picture, 6 backgrounds for your profile, and the Premium badge.</p>
+          <p><b>Not on sale yet</b></p>
+          <span class="card-index" aria-hidden="true">07</span>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">★</div>
+          <h3>30 days</h3>
+          <p>6 frames for your picture, 6 backgrounds for your profile, and the Premium badge.</p>
+          <p><b>Not on sale yet</b></p>
+          <span class="card-index" aria-hidden="true">30</span>
+        </article>
+      </div>
+    </section>
+
     <section class="section container" id="privacy">
       <div class="privacy-panel reveal">
         <div>
           <p class="kicker">YOUR PC. YOUR DATA.</p>
           <h2>Gaming without<br>the baggage.</h2>
           <p>Chez Haruo is built to run locally on Windows 10 and 11. It does not inject into games, hook processes, or render an in-game overlay.</p>
-          <a class="text-link" href="https://github.com/Haruo4204/chez-haruo#how-it-works" target="_blank" rel="noopener noreferrer">
-            Read how it works <span aria-hidden="true">↗</span>
+          <a class="text-link" href="https://github.com/Haruo4204/chez-haruo#what-it-wont-do" target="_blank" rel="noopener noreferrer">
+            Read what it won't do <span aria-hidden="true">↗</span>
           </a>
         </div>
         <ul class="privacy-list">
@@ -483,7 +513,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© <span id="year"></span> Chez Haruo. Open-source Windows game launcher.<br>Game names and covers belong to their owners. Not affiliated with or endorsed by them.</span>
+      <span>© <span id="year"></span> Chez Haruo. Windows game launcher, closed source.<br>Game names and covers belong to their owners. Not affiliated with or endorsed by them.</span>
       <div>
         <a href="https://github.com/Haruo4204/chez-haruo" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/Haruo4204/chez-haruo/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
@@ -503,6 +533,7 @@
       <button type="button" data-key="f" data-go="#features"><span>✦</span> Features <kbd>F</kbd></button>
       <button type="button" data-key="l" data-go="#playground"><span>▦</span> Try library demo <kbd>L</kbd></button>
       <button type="button" data-key="r" data-go="#release"><span>↓</span> Latest release <kbd>R</kbd></button>
+      <button type="button" data-key="p" data-go="#premium"><span>★</span> Premium <kbd>P</kbd></button>
       <button type="button" data-key="a" data-go="#privacy"><span>✓</span> Architecture &amp; privacy <kbd>A</kbd></button>
       <button type="button" data-key="s" data-go="#feedback"><span>↗</span> Send feedback <kbd>S</kbd></button>
       <button type="button" data-key="g" data-go="https://github.com/Haruo4204/chez-haruo"><span>⌘</span> View on GitHub <kbd>G</kbd></button>

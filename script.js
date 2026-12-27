@@ -418,10 +418,9 @@
     try {
       const data = await getJSON("/api/project");
       setText("#stat-stars", number(data.stars));
-      setText("#stat-forks", number(data.forks));
       setText("#stat-issues", number(data.openIssues));
     } catch {
-      ["#stat-stars", "#stat-forks", "#stat-issues"].forEach(s => setText(s, "—"));
+      ["#stat-stars", "#stat-issues"].forEach(s => setText(s, "—"));
     }
   }
 

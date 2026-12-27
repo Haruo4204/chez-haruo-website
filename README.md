@@ -1,6 +1,6 @@
 # Chez Haruo — Official Website
 
-A full-stack, zero-dependency website for [Chez Haruo](https://github.com/Haruo4204/chez-haruo), a local-first Windows PC game launcher built with Rust and GPUI.
+A full-stack, zero-dependency website for [Chez Haruo](https://github.com/Haruo4204/chez-haruo), a local-first Windows PC game launcher built with Rust and GPUI. The app itself is closed source; this website's code is public.
 
 ## What is included
 
@@ -8,8 +8,9 @@ A full-stack, zero-dependency website for [Chez Haruo](https://github.com/Haruo4
 - **Hero & Visual Identity**: Staged entrance animations, subtle 3D pointer tilt on the desktop preview, floating status chips, and the app's pixel arcade-cabinet logo (`favicon.svg`, `wordmark.svg`).
 - **Interactive Library Playground**: Sample library demo (Steam, Epic, Riot, Local folders) with live search (`/` shortcut), source filter pills, status filters, Grid/Compact view toggle, sort order, favorite toggles, a Game Inspector panel, and pretend play sessions (Play / Stop with a timer), clearly labeled as a demo. The covers are the games' official ones, loaded from the Steam and Microsoft Store image servers; they belong to their owners and are not copied into this repository.
 - **Screenshot Lightbox**: Click-to-zoom full-size inspection for `library.png`, `discover.png`, and `game.png`.
-- **Live Release & Project Feed**: Displays GitHub stars, forks, open issues, and the latest published release with direct asset download pills (`.exe` / `.zip` with file sizes) backed by `/api/project` and `/api/releases/latest`.
-- **Keyboard Command Palette**: `Ctrl/Cmd + K` (or header Quick Jump button) with arrow-key navigation, live filtering, and single-key shortcuts (`F`, `L`, `R`, `A`, `S`, `G`).
+- **Live Release & Project Feed**: Displays GitHub stars, open issues, and the latest published release with direct asset download pills (`.exe` / `.zip` with file sizes) backed by `/api/project` and `/api/releases/latest`.
+- **Keyboard Command Palette**: `Ctrl/Cmd + K` (or header Quick Jump button) with arrow-key navigation, live filtering, and single-key shortcuts (`F`, `L`, `R`, `P`, `A`, `S`, `G`).
+- **Premium plans**: the three plans of the app (1, 7, and 30 days) and what they bring. No prices and no payment yet.
 - **Private Feedback Form**: Category selection, character counter, minimum-length validation, and rate-limit feedback.
 
 ### Backend (`server.js`)
@@ -87,4 +88,4 @@ Static hosts **cannot** run `server.js`, so `/api/project`, `/api/releases/lates
 ## Product accuracy notes
 
 - The interactive library in `#playground` is **website demo data**; real game launching happens in the Chez Haruo Windows desktop app.
-- Chez Haruo targets Windows 10/11, is built with Rust + GPUI (not Electron), supports Steam, Epic, Riot, and arbitrary folders, requires no mandatory account, collects no analytics, and does not inject into games or provide an overlay.
+- Chez Haruo targets Windows 10/11, is built with Rust + GPUI (not Electron), supports Steam, Epic, GOG, Ubisoft, EA, Riot, Battle.net, Rockstar, Xbox, and arbitrary folders, requires no mandatory account, collects no analytics, and does not inject into games or provide an overlay.
